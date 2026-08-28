@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.1.4] - 2026-08-28: The macOS double-click launcher starts again
+## [1.1.5] - 2026-08-28: Two mode fixes no longer read as restorations
+
+### Fixed
+- **The v1.1.2 and v1.1.4 entries say what their fix enables, not what it restores.** Both
+  headings and both bold lines used the word "again", which implies the executable bit had
+  been present earlier and was lost. `setup/setup.sh` and `sysinfo/mac/RUN.command` were
+  mode `100644` from the initial commit onwards, so neither direct call nor double-click
+  ever worked before the release that fixed it. The word is gone from all four places
+
+## [1.1.4] - 2026-08-28: The macOS double-click launcher works
 
 v1.1.2 gave the executable bit to the three files that are documented for direct invocation.
 Three more carry a shebang and were left at mode `100644`, among them the macOS launcher
@@ -15,7 +24,7 @@ whose entire purpose is being double-clicked. Checking every file in the tree ag
 mode found these three and no others.
 
 ### Fixed
-- **Double-clicking `RUN.command` starts the macOS collector again.**
+- **Double-clicking `RUN.command` starts the macOS collector.**
   `sysinfo/mac/RUN.command` is documented as the double-click launcher for end users
   (`sysinfo/mac/README.md`, "subsequent double-clicks work directly"), but shipped with mode
   `100644`. Finder does not launch a `.command` file that is not executable, so the
@@ -71,10 +80,10 @@ name is unchanged.
   `/export/printers/csv` has no PDF counterpart, `/export/ctr/pdf` no CSV one, and VPN has
   neither. The entry now says which section exports what.
 
-## [1.1.2] - 2026-08-12: Three scripts can be invoked directly again
+## [1.1.2] - 2026-08-12: Three scripts can be invoked directly
 
 ### Fixed
-- **`setup.sh` and the two import scripts run without a `bash` or `python3` prefix again.**
+- **`setup.sh` and the two import scripts run without a `bash` or `python3` prefix.**
   `setup/setup.sh`, `scripts/import_printers.py` and `scripts/import_sysinfo.py` carry a
   shebang and are documented for direct invocation (`./setup/setup.sh`, or from a cron
   entry), but were committed with mode `100644`. Without the executable bit a direct call
