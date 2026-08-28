@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-08-28: The macOS double-click launcher starts again
+
+v1.1.2 gave the executable bit to the three files that are documented for direct invocation.
+Three more carry a shebang and were left at mode `100644`, among them the macOS launcher
+whose entire purpose is being double-clicked. Checking every file in the tree against its
+mode found these three and no others.
+
+### Fixed
+- **Double-clicking `RUN.command` starts the macOS collector again.**
+  `sysinfo/mac/RUN.command` is documented as the double-click launcher for end users
+  (`sysinfo/mac/README.md`, "subsequent double-clicks work directly"), but shipped with mode
+  `100644`. Finder does not launch a `.command` file that is not executable, so the
+  documented right-click workaround for the Gatekeeper warning had nothing to fall back on.
+  The file is `100755` now
+- **`sysinfo/mac/collect-sysinfo.py` and `sysinfo/linux/collect-sysinfo.py` can be invoked
+  directly.** Both carry `#!/usr/bin/env python3` and were mode `100644`, so calling them
+  as `./collect-sysinfo.py` failed with "Permission denied". The call the documentation
+  actually shows (`python3 collect-sysinfo.py`) was never affected. Both are `100755` now
+
 ## [1.1.3] - 2026-08-28: Release notes match the tags they are published under
 
 Every release here was published by hand, and the titles said nothing the release list did
