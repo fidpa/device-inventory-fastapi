@@ -7,6 +7,61 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-08-29: The README says what the code does, and where it stops
+
+Every claim in the README was measured against the source. Four were wrong, four were
+numbers nobody could reproduce, and the limits a reader needs before deploying were
+either missing or parked at the bottom of the page. This release corrects the claims,
+drops the unbacked figures, and moves the limitations next to the features they qualify.
+
+### Fixed
+- **The README no longer promises printer auto-discovery, because there is none.**
+  It read "SNMP printer discovery: auto-detects networked printers". Nothing scans a
+  subnet: `sysinfo/wts/collect-printers.ps1` enumerates the print queues configured on
+  the Windows Terminal Server via CIM and only then queries each printer's IP over
+  SNMPv2c for serial number, page counters and toner. An operator who expected a device
+  to appear by itself would have waited forever
+- **The documented import schedule matches the timers.** "every 1h or daily" was a
+  guess at both. `setup/systemd/device-inventory-import.timer` runs
+  `OnCalendar=*-*-* 06..18:00:00` and the printer timer `OnCalendar=*-*-* 06:00:00`,
+  so devices import hourly between 06:00 and 18:00 and printers once at 06:00
+- **The Linux collector uses `lspci`, not `lshw`.** `sysinfo/linux/collect-sysinfo.py`
+  reads `/sys/class/dmi/id`, calls `lspci -mm` for the GPU and `dmidecode` for RAM
+  slots. `lshw` appears nowhere in the tree; installing it did nothing
+- **"No migrations" was wrong.** `src/app.py:382` carries a list of idempotent
+  `ALTER TABLE ... ADD COLUMN` statements that runs at startup next to seven
+  `CREATE TABLE IF NOT EXISTS`. There is no migration tool, which is a different
+  statement, and the README now makes it along with its consequence: no way back
+  from a schema change
+- **The minimum versions for SQLite and nginx are gone.** The README demanded SQLite
+  3.35 and nginx 1.18. Nothing in the code needs either: no `RETURNING`, no
+  `DROP COLUMN`, and `setup/nginx/` uses `proxy_pass` and standard TLS directives.
+  Both entries now name the actual requirement instead of an invented floor
+- **Unmeasured figures removed.** "< 100 MB RAM", "Setup time < 30 min" and the
+  hardware footprint row had no measurement behind them and no way to reproduce one.
+  The comparison table now names what runs (one uvicorn process, one SQLite file)
+  rather than what it costs
+
+### Changed
+- **The limits an operator needs before deploying now stand next to the features.**
+  The Known Limitations block moved up from the end of the page and gained what the
+  old four bullets left out: the session cookie is a timestamp signed with
+  `AUTH_SECRET`, valid 90 days and revocable only by rotating the secret, which logs
+  everyone out; the CSP allows `'unsafe-inline'` for both scripts and styles and is
+  therefore no XSS boundary; the login rate limit is five attempts per IP per minute
+  held in process memory, cleared by a restart, and it trusts the `X-Real-IP` header
+  that only the supplied nginx config guarantees; SNMP is v2c with the community
+  string `public`; the Linux collector returns less without root and has no
+  double-click launcher; there is one login and no record of who changed what
+- **`NEXTCLOUD_PATH` documents the trap in its own default.** The code default
+  `/remote.php/dav/files/sysinfo` is the parent of the `/inbox` folder the collectors
+  upload into, and the path is appended to `NEXTCLOUD_URL` verbatim, so an unset
+  variable points the importer at a folder with no files in it. The table now says so
+- **The prose reads like prose.** Removed the "The Problem" template heading, the
+  "**Why I Built This**" label, the eleven check-mark bullets and thirteen em dashes,
+  per `README_QUALITY_STANDARDS.md` rules 6 and 8. The single-module claim carries its
+  counting rule (`src/app.py`, about 2,100 lines) instead of a bare "~2k LOC"
+
 ## [1.1.5] - 2026-08-28: Two mode fixes no longer read as restorations
 
 ### Fixed
