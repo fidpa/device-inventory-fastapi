@@ -36,7 +36,7 @@ from fastapi.exceptions import HTTPException as FastAPIHTTPException
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fpdf import FPDF, FontFace
+from fpdf import FPDF, FontFace, XPos, YPos
 from markupsafe import Markup
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -1014,7 +1014,7 @@ def _build_devices_pdf(rows, subtitle: str = "") -> bytes:
             self.set_text_color(255, 255, 255)
             self.set_font("Helvetica", "B", 12)
             self.set_xy(self.l_margin + 3, 6)
-            self.cell(80, 9, "Example Organization", ln=False)
+            self.cell(80, 9, "Example Organization", new_x=XPos.RIGHT, new_y=YPos.TOP)
             self.set_font("Helvetica", "", 10)
             self.set_xy(self.l_margin, 6)
             self.cell(self.epw - 3, 9, "Device Inventory", align="R")
@@ -1111,7 +1111,7 @@ def _build_services_pdf(rows) -> bytes:
             self.set_text_color(255, 255, 255)
             self.set_font("Helvetica", "B", 12)
             self.set_xy(self.l_margin + 3, 6)
-            self.cell(80, 9, "Example Organization", ln=False)
+            self.cell(80, 9, "Example Organization", new_x=XPos.RIGHT, new_y=YPos.TOP)
             self.set_font("Helvetica", "", 10)
             self.set_xy(self.l_margin, 6)
             self.cell(self.epw - 3, 9, "IT-Services", align="R")
@@ -1262,7 +1262,7 @@ def _build_ctr_pdf(hosts: list[dict]) -> bytes:
             self.set_text_color(255, 255, 255)
             self.set_font("Helvetica", "B", 12)
             self.set_xy(self.l_margin + 3, 6)
-            self.cell(80, 9, "Example Organization", ln=False)
+            self.cell(80, 9, "Example Organization", new_x=XPos.RIGHT, new_y=YPos.TOP)
             self.set_font("Helvetica", "", 10)
             self.set_xy(self.l_margin, 6)
             self.cell(self.epw - 3, 9, "CTR Server", align="R")
@@ -1299,7 +1299,7 @@ def _build_ctr_pdf(hosts: list[dict]) -> bytes:
         pdf.set_fill_color(240, 244, 255)
         pdf.set_text_color(26, 115, 232)
         pdf.set_font("Helvetica", "B", 10)
-        pdf.cell(0, 7, _pdf_s(host["hostname"], 80), fill=True, ln=True)
+        pdf.cell(0, 7, _pdf_s(host["hostname"], 80), fill=True, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.ln(1)
 
         # Host-Metadaten
@@ -1315,9 +1315,9 @@ def _build_ctr_pdf(hosts: list[dict]) -> bytes:
         for label, val in meta_pairs:
             if val:
                 pdf.set_font("Helvetica", "B", 8)
-                pdf.cell(20, 5, label + ":", ln=False)
+                pdf.cell(20, 5, label + ":", new_x=XPos.RIGHT, new_y=YPos.TOP)
                 pdf.set_font("Helvetica", "", 8)
-                pdf.cell(0, 5, _pdf_s(val, 100), ln=True)
+                pdf.cell(0, 5, _pdf_s(val, 100), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.ln(2)
 
         # VM-Table
@@ -1347,7 +1347,7 @@ def _build_ctr_pdf(hosts: list[dict]) -> bytes:
         else:
             pdf.set_text_color(108, 117, 125)
             pdf.set_font("Helvetica", "I", 8)
-            pdf.cell(0, 5, "No VMs collected.", ln=True)
+            pdf.cell(0, 5, "No VMs collected.", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
         pdf.ln(5)
 

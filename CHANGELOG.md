@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.7] - 2026-12-19: Patched dependencies and PDF exports without deprecated calls
+
+### Changed
+- **A fresh install no longer pulls in libraries with known vulnerabilities.**
+  `requirements.txt` moves `fastapi` from 0.115.5 to 0.133.0, `jinja2` from 3.1.4 to
+  3.1.5 (CVSS 8.8) and `python-multipart` from 0.0.20 to 0.0.30 (CVSS 8.6). Four
+  transitive packages get lower bounds, so pip can no longer resolve them to an
+  affected release: `starlette>=1.3.1` (7.5), `anyio>=4.14.2` (9.3), `h11>=0.16.0`
+  (9.1) and `certifi>=2026.10.18` (9.1). Existing installations pick this up with
+  `pip install -r requirements.txt` and a restart of the service
+
+### Fixed
+- **The PDF exports no longer use fpdf2's deprecated `ln=` parameter.** Seven `cell()`
+  calls in `src/app.py` now pass `new_x`/`new_y` instead (`ln=True` becomes
+  `new_x=XPos.LMARGIN, new_y=YPos.NEXT`, `ln=False` becomes `new_x=XPos.RIGHT,
+  new_y=YPos.TOP`), which fpdf2 has asked for since 2.5.2. The layout is unchanged
+
+### Known limitations
+- **Pillow stays open on Python 3.10.** It arrives through fpdf2 and has a known
+  vulnerability (CVSS 9.8). The fix is Pillow 13.0.0, which requires Python 3.11 or
+  newer, while this project still supports 3.10. Installations on Python 3.11 or
+  newer get the fixed release; on 3.10 the version cannot be raised without dropping
+  that Python version
+- **The test run prints one deprecation warning with Starlette 1.x.** Its test client
+  reports `Using httpx with starlette.testclient is deprecated; install httpx2
+  instead`. The tests pass; the CI still installs `httpx`
+
 ## [1.1.6] - 2026-08-29: The README says what the code does, and where it stops
 
 Every claim in the README was measured against the source. Four were wrong, four were

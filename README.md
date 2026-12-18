@@ -133,7 +133,7 @@ For a production deployment (systemd, nginx reverse proxy, Let's Encrypt), see
 | Component | Minimum | Notes |
 |-----------|---------|-------|
 | Python | 3.10 | `requires-python = ">=3.10"` in `pyproject.toml`; the code uses PEP 604 unions |
-| FastAPI | 0.115.5 | Pinned in `requirements.txt`, along with uvicorn, Jinja2, bcrypt, fpdf2 |
+| FastAPI | 0.133.0 | Pinned in `requirements.txt`, along with uvicorn, Jinja2, bcrypt, fpdf2 |
 | SQLite | whatever ships with Python 3.10 | Only WAL mode and foreign keys are needed, both long-standing |
 | nginx | any version that can `proxy_pass` and terminate TLS | Example config in `setup/nginx/` |
 | systemd | any | App service plus two import timers |
