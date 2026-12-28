@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-12-28: Six dependencies with lower-rated vulnerabilities raised
+
+### Changed
+- **A fresh install gets fixed releases of six more dependencies.** `requirements.txt`
+  moves `jinja2` from 3.1.5 to 3.1.6, `python-dotenv` from 1.0.1 to 1.2.2, `requests`
+  from 2.32.3 to 2.33.0, `python-multipart` from 0.0.30 to 0.0.31 and `fpdf2` from 2.8.7
+  to 2.8.8, and sets the lower bound `idna>=3.15`. Existing installations pick this up
+  with `pip install -r requirements.txt` and a restart of the service. Pillow stays open
+  on Python 3.10, as described under 1.1.7
+
+### Fixed
+- **The 1.1.7 entry claimed more than that release did.** It said a fresh install no
+  longer pulls in libraries with known vulnerabilities. It closed those rated CVSS 7.0
+  or higher except Pillow on Python 3.10, and left lower-rated ones open
+- **The README badge names the FastAPI version that is actually installed**, 0.133
+  instead of 0.115
+
 ## [1.1.7] - 2026-12-19: Patched dependencies and PDF exports without deprecated calls
 
 ### Changed

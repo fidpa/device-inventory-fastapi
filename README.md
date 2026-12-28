@@ -3,7 +3,7 @@
 ![CI](https://github.com/fidpa/device-inventory-fastapi/actions/workflows/lint.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009485.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.133-009485.svg)
 ![Status](https://img.shields.io/badge/Status-Production-success.svg)
 
 Device inventory for a single organization: end users run a collector script on their
